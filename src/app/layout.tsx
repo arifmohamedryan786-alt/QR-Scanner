@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "QR Studio – Free Client-Side QR Code Scanner & Generator",
+  title: "QR Studio – AI-Powered QR Code Scanner & Generator",
   description:
-    "Scan and generate QR codes 100% client-side with no backend, no database, and no server uploads. Features live rear-camera scanning, drag-and-drop image decoding, Wi-Fi / Email / Phone QR generation, SVG/PNG export, and dark mode.",
+    "Scan and generate QR codes with instant local decoding and optional Gemini AI-powered QR analysis, URL security insights, live camera scanning, drag-and-drop image decoding, and SVG/PNG export.",
   keywords: [
     "QR code scanner",
     "QR code generator",

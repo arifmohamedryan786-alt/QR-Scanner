@@ -1,7 +1,23 @@
 "use client";
 
 import React, { useState } from "react";
-import { History, Trash2, Copy, Check, Globe, Wifi, Mail, Phone, FileText, ChevronRight } from "lucide-react";
+import {
+  History,
+  Trash2,
+  Copy,
+  Check,
+  Globe,
+  Wifi,
+  Mail,
+  Phone,
+  FileText,
+  ChevronRight,
+  UserSquare2,
+  MessageSquare,
+  MapPin,
+  Calendar,
+  HelpCircle,
+} from "lucide-react";
 import { ScanHistoryItem } from "@/types";
 
 interface ScanHistoryProps {
@@ -49,6 +65,16 @@ export const ScanHistory: React.FC<ScanHistoryProps> = ({
         return <Mail className="w-3.5 h-3.5 text-purple-500" />;
       case "phone":
         return <Phone className="w-3.5 h-3.5 text-amber-500" />;
+      case "vcard":
+        return <UserSquare2 className="w-3.5 h-3.5 text-indigo-500" />;
+      case "sms":
+        return <MessageSquare className="w-3.5 h-3.5 text-cyan-500" />;
+      case "location":
+        return <MapPin className="w-3.5 h-3.5 text-teal-500" />;
+      case "event":
+        return <Calendar className="w-3.5 h-3.5 text-sky-500" />;
+      case "unknown":
+        return <HelpCircle className="w-3.5 h-3.5 text-rose-500" />;
       default:
         return <FileText className="w-3.5 h-3.5 text-slate-500" />;
     }

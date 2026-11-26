@@ -1,8 +1,8 @@
-# QR Studio
+# QR Studio — Powered by Gemini AI
 
-A complete, production-ready, 100% client-side QR Code Scanner and Generator built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**.
+A production-ready QR Code Scanner, Generator, and **AI QR Analyzer** built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and the official **Google GenAI SDK (`@google/genai`)**.
 
-Everything processes locally in your browser using WebAssembly and client-side JavaScript. There is **no backend, no database, no API keys, and no tracking**, ensuring complete user privacy and zero maintenance costs when hosted on platforms like Vercel.
+QR decoding and generation run 100% locally in your browser. For eligible scanned QR codes (such as Website URLs and non-sensitive plain text), the **AI QR Analyzer** securely calls a Next.js server endpoint powered by Google Gemini to provide plain-English explanations, URL risk indicators, text summaries, and safety recommendations. Sensitive payloads (such as Wi-Fi credentials, vCard contacts, emails, phone numbers, SMS, and location data) are classified **locally on your device** and never sent to Gemini.
 
 ---
 
@@ -58,7 +58,15 @@ cd QR-Scanner
 npm install
 ```
 
-### 3. Start development server
+### 3. Configure Environment Variables (for AI QR Analyzer)
+Copy `.env.example` to `.env.local` (or edit the existing `.env.local`) and add your Google Gemini API key from [Google AI Studio](https://aistudio.google.com/):
+```env
+GEMINI_API_KEY=your_actual_gemini_api_key
+GEMINI_MODEL=gemini-3.8-flash
+```
+> **Note**: Never prefix `GEMINI_API_KEY` with `NEXT_PUBLIC_`. All Gemini requests are executed server-side inside `POST /api/ai/analyze`.
+
+### 4. Start development server
 ```bash
 npm run dev
 ```
@@ -86,7 +94,7 @@ QR Studio is fully optimized for zero-configuration deployment to Vercel.
    - **Root Directory**: `./`
    - **Build Command**: `npm run build`
    - **Output Directory**: `.next`
-   - **Environment Variables**: None required (QR Studio is 100% client-side).
+   - **Environment Variables**: Add `GEMINI_API_KEY` (required for AI QR Analyzer) and optionally `GEMINI_MODEL` (defaults to `gemini-3.8-flash`) in **Project Settings → Environment Variables**.
 5. Click **"Deploy"**.
 6. Once deployment finishes (typically under 60 seconds), your site will be live at a `.vercel.app` domain with automatic HTTPS and global edge delivery.
 

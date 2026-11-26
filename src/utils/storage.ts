@@ -3,6 +3,7 @@ import { ScanHistoryItem } from "@/types";
 const HISTORY_KEY = "qr_studio_history_v1";
 const TAB_KEY = "qr_studio_active_tab_v1";
 const THEME_KEY = "qr_studio_theme_v1";
+const AUTO_AI_KEY = "qr_studio_auto_ai_v1";
 const MAX_HISTORY = 10;
 
 export function getStoredTab(): "scan" | "generate" {
@@ -110,6 +111,27 @@ export function setStoredTheme(theme: Theme): void {
     localStorage.setItem(THEME_KEY, theme);
   } catch (e) {
     console.warn("Could not save theme to localStorage", e);
+  }
+}
+
+export function getStoredAutoAi(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    const val = localStorage.getItem(AUTO_AI_KEY);
+    if (val === "false") return false;
+    if (val === "true") return true;
+  } catch (e) {
+    console.warn("Could not read auto-AI setting from localStorage", e);
+  }
+  return true;
+}
+
+export function setStoredAutoAi(enabled: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(AUTO_AI_KEY, enabled ? "true" : "false");
+  } catch (e) {
+    console.warn("Could not save auto-AI setting to localStorage", e);
   }
 }
 

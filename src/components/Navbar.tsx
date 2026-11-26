@@ -49,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
               QR Studio
             </h1>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-              Free Scanner &amp; Generator
+              Powered by Gemini AI
             </p>
           </div>
         </div>
